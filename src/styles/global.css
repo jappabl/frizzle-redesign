@@ -1,0 +1,198 @@
+/* ============================================================
+   GLOBAL - base reset, layout primitives, shared components.
+   Ported from the design prototype's inline <style> blocks so
+   component files can stay markup-only.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--brand-100); }
+a { color: inherit; text-decoration: none; }
+
+/* Visible keyboard focus on every interactive element (WCAG 2.2 AA).
+   Low specificity via :where() so component styles keep their non-focus look. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.btn:focus-visible { outline-offset: 3px; }
+
+/* Skip link: off-screen until keyboard focus. */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  transition: top .18s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.em { font-style: normal; color: inherit; font-weight: inherit; }
+.em-strong { font-weight: 800; }
+
+.h-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -.024em; line-height: 1.02; font-size: var(--text-display); }
+.h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.022em; line-height: 1.06; font-size: var(--text-h1); }
+.h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.022em; line-height: 1.08; font-size: var(--text-h2); }
+.h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.014em; font-size: var(--text-h3); }
+.lead { font-size: var(--text-lg); line-height: 1.6; color: var(--fg2); text-wrap: pretty; }
+
+/* Even line lengths on headings, fewer orphans in prose. */
+.h-display, .h1, .h2, .h3 { text-wrap: balance; }
+
+/* buttons */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: transform .14s var(--ease), box-shadow .18s var(--ease), background .14s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--ink-900); color: #fff; }
+.btn-primary:hover { background: var(--ink-800); box-shadow: 0 14px 30px -14px rgba(27,26,23,.5); transform: translateY(-1px); }
+.btn-secondary { background: #fff; color: var(--ink-900); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--paper-2); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--ink-700); }
+.btn-ghost:hover { color: var(--brand-600); }
+.btn-lg { font-size: 16px; padding: 15px 26px; }
+
+/* pill */
+.pill { font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; }
+
+.reassure { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--fg3); }
+.reassure span { display: inline-flex; align-items: center; gap: 6px; }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* icons */
+.ic { width: 1.2em; height: 1.2em; stroke-width: 1.75; vertical-align: -.18em; }
+
+.sec { padding: 96px 0; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+
+/* Reveal-on-scroll is an ENHANCEMENT, not a gate: content is visible by
+   default and only hidden once JS adds `.js` to <html>, so JS-off, crawlers,
+   and prerenders always get the content. useReveal also has a timeout +
+   IO-unsupported fallback so nothing can stay stuck hidden. */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 860px) { .sec { padding: 64px 0; } }
+
+/* ============================================================
+   COMPONENT RESPONSIVE + MOTION
+   (migrated from per-component <style> blocks in the prototype)
+   ============================================================ */
+
+/* Nav */
+.nav-toggle { display: none; }
+@media (max-width: 920px) {
+  .nav-links { display: none !important; }
+  .nav-signin-desktop { display: none !important; }
+  .nav-toggle { display: inline-flex !important; }
+}
+@media (min-width: 921px) { .nav-mobile-menu { display: none !important; } }
+
+/* Hero */
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; } }
+
+/* Hero - live "Live" dot pulse */
+.live-dot { box-shadow: 0 0 0 0 rgba(214,70,62,.5); animation: pulse 2s infinite; }
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(214,70,62,.5); }
+  70%  { box-shadow: 0 0 0 6px rgba(214,70,62,0); }
+  100% { box-shadow: 0 0 0 0 rgba(214,70,62,0); }
+}
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* Hero - classroom mock: marker loop draws around the step being
+   reviewed, then the check/✗ pops in once the loop completes. */
+.review-loop-wrap { opacity: 1; }
+.review-loop-wrap.is-out { animation: loop-fade .5s var(--ease) .06s forwards; }
+.review-loop {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;            /* pathLength=100 → clean draw-on regardless of geometry */
+  animation: review-draw .85s var(--ease) forwards;
+}
+@keyframes review-draw { to { stroke-dashoffset: 0; } }
+@keyframes loop-fade { to { opacity: 0; } }
+.verdict-pop {
+  display: inline-flex;
+  transform-origin: center;
+  animation: verdict-pop .42s var(--ease-spring) both;
+}
+@keyframes verdict-pop {
+  0%   { transform: scale(.2);   opacity: 0; }
+  60%  { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-loop { animation: none; stroke-dashoffset: 0; }
+  .review-loop-wrap.is-out { animation: none; opacity: 1; }
+  .verdict-pop { animation: none; }
+}
+
+/* How it works */
+@media (max-width: 860px) { .how-grid { grid-template-columns: 1fr !important; } }
+
+/* How it works - "read" stage scan line */
+.scanline { animation: scan 2.4s var(--ease) infinite; }
+@keyframes scan { 0% { top: 14%; } 50% { top: 86%; } 100% { top: 14%; } }
+@media (prefers-reduced-motion: reduce) { .scanline { animation: none; top: 50%; } }
+
+/* Feature rows */
+@media (max-width: 860px) {
+  .feat-row { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .feat-row > div { order: initial !important; }
+}
+
+/* Schools */
+@media (max-width: 860px) { .sch-grid { grid-template-columns: 1fr !important; } }
+
+/* Footer */
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr !important; gap: 28px !important; } }

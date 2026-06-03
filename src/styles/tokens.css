@@ -1,0 +1,212 @@
+/* ============================================================
+   FRIZZLE DESIGN SYSTEM - tokens.css
+   The operating system for math classrooms.
+   ------------------------------------------------------------
+   Single source of truth for color + type tokens.
+   NOTE: Brand colors/fonts are an interpretation grounded in
+   Frizzle's product copy & positioning.
+   Fonts are loaded via <link> in index.html (Google Fonts).
+   ============================================================ */
+
+:root {
+  /* ======================================================
+     COLOR - RAW PALETTE
+     ====================================================== */
+
+  /* Paper & neutrals - warm, classroom-paper foundation */
+  --paper:          #FBF8F2;  /* page / app canvas (warm cream) */
+  --paper-2:        #F5F0E6;  /* sunken / secondary surface */
+  --surface:        #FFFFFF;  /* cards, sheets */
+  --surface-raised: #FFFFFF;
+  --ink-900:        #1B1A17;  /* primary text (warm near-black) */
+  --ink-800:        #2C2A25;
+  --ink-700:        #3D3A33;  /* strong secondary text */
+  --ink-500:        #6B665B;  /* secondary text */
+  --ink-400:        #736D62;  /* tertiary text - darkened to clear 4.5:1 on cream (WCAG AA) */
+  --ink-300:        #B6AF9F;  /* disabled */
+  --line:           #E9E2D3;  /* hairline borders */
+  --line-strong:    #D9D0BD;  /* strong borders / dividers */
+  --grid-line:      rgba(27,26,23,0.055); /* graph-paper rule */
+
+  /* Brand - "Frizzle" violet (the spark) */
+  --brand-700:      #4632B8;
+  --brand-600:      #5A41E0;  /* primary brand */
+  --brand-500:      #6D55F0;  /* hover / lighter */
+  --brand-300:      #B3A4F8;
+  --brand-100:      #ECE8FE;  /* tint background */
+  --brand-50:       #F5F3FF;
+  --brand-ink:      #2E2270;  /* text on brand tint */
+
+  /* Accent - pencil/marker coral (the "snap", energy) */
+  --accent-600:     #E8552F;
+  --accent-500:     #F5603D;  /* primary accent */
+  --accent-100:     #FCE5DD;
+  --accent-ink:     #7A2A14;
+
+  /* Semantic - mirrors product mastery states */
+  --success-600:    #178A53;  /* "Mastered" / correct ✓ */
+  --success-500:    #1E9E62;
+  --success-100:    #DCF3E7;
+  --success-ink:    #0E4F30;
+
+  --warning-600:    #C57A12;  /* "Developing" / caution */
+  --warning-500:    #DE9220;
+  --warning-100:    #FAEDD3;
+  --warning-ink:    #6E430A;
+
+  --danger-600:     #C53A33;  /* "At risk" / misconception ⚠ */
+  --danger-500:     #D6463E;
+  --danger-100:     #FBE2E0;
+  --danger-ink:     #6E1E1A;
+
+  --info-600:       #2566C2;  /* informational / live */
+  --info-500:       #2F77D6;
+  --info-100:       #DCEAFB;
+  --info-ink:       #163C73;
+
+  /* ======================================================
+     COLOR - SEMANTIC ALIASES (use these in product UI)
+     ====================================================== */
+  --bg:             var(--paper);
+  --bg-sunken:      var(--paper-2);
+  --bg-card:        var(--surface);
+  --fg1:            var(--ink-900);  /* primary text */
+  --fg2:            var(--ink-500);  /* secondary text */
+  --fg3:            var(--ink-400);  /* tertiary text */
+  --fg-on-brand:    #FFFFFF;
+  --border:         var(--line);
+  --border-strong:  var(--line-strong);
+  --focus-ring:     rgba(90,65,224,0.40);
+
+  /* ======================================================
+     TYPOGRAPHY - FAMILIES
+     One disciplined grotesk carries display + body; the brand's
+     character comes from the handwriting + mono + graph-paper
+     motif, NOT from font-switching tricks in headlines.
+     ====================================================== */
+  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-serif:   Georgia, 'Times New Roman', serif; /* optional pull-quote only; ink color */
+  --font-hand:    'Caveat', 'Segoe Print', cursive; /* student-work motif */
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace; /* data / stats */
+
+  /* ======================================================
+     TYPE SCALE  (rem; 1rem = 16px)
+     ====================================================== */
+  --text-display:  clamp(2.75rem, 1.6rem + 5.0vw, 5.25rem); /* hero */
+  --text-h1:       clamp(2.1rem, 1.4rem + 3.0vw, 3.5rem);
+  --text-h2:       clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --text-h3:       1.5rem;
+  --text-h4:       1.25rem;
+  --text-lg:       1.125rem;
+  --text-base:     1rem;
+  --text-sm:       0.9375rem;
+  --text-xs:       0.8125rem;
+  --text-2xs:      0.6875rem;  /* eyebrow / caps label */
+
+  /* Weights */
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semi:    600;
+  --w-bold:    700;
+  --w-black:   800;
+
+  /* Line heights */
+  --lh-tight:  1.04;
+  --lh-snug:   1.18;
+  --lh-normal: 1.5;
+  --lh-relaxed:1.65;
+
+  /* Letter spacing */
+  --ls-tight:  -0.032em;  /* big display */
+  --ls-snug:   -0.018em;  /* headlines */
+  --ls-normal: 0;
+  --ls-caps:   0.10em;    /* eyebrows / labels */
+
+  /* ======================================================
+     RADII
+     ====================================================== */
+  --r-xs:   6px;
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   18px;
+  --r-xl:   26px;
+  --r-2xl:  36px;
+  --r-pill: 999px;
+
+  /* ======================================================
+     SHADOWS - soft, warm, low (paper lift)
+     ====================================================== */
+  --shadow-xs:  0 1px 2px rgba(40,33,15,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(40,33,15,0.08);
+  --shadow-md:  0 8px 24px -8px rgba(40,33,15,0.14);
+  --shadow-lg:  0 20px 48px -16px rgba(40,33,15,0.20);
+  --shadow-brand: 0 12px 30px -10px rgba(90,65,224,0.40);
+  --ring-focus: 0 0 0 3px var(--focus-ring);
+
+  /* ======================================================
+     SPACING (4px base)
+     ====================================================== */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  --maxw: 1200px;        /* marketing content width */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* gentle ease-out */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   ============================================================ */
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--w-800, 800);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg1);
+}
+.t-h1 { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 800; line-height: var(--lh-tight); letter-spacing: var(--ls-tight); color: var(--fg1); }
+.t-h2 { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 700; line-height: var(--lh-snug); letter-spacing: var(--ls-snug); color: var(--fg1); }
+.t-h3 { font-family: var(--font-display); font-size: var(--text-h3); font-weight: 700; line-height: var(--lh-snug); letter-spacing: var(--ls-snug); color: var(--fg1); }
+.t-h4 { font-family: var(--font-sans); font-size: var(--text-h4); font-weight: 700; line-height: var(--lh-snug); color: var(--fg1); }
+.t-lead { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 400; line-height: var(--lh-relaxed); color: var(--fg2); }
+.t-body { font-family: var(--font-sans); font-size: var(--text-base); font-weight: 400; line-height: var(--lh-normal); color: var(--fg1); }
+.t-small { font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--fg2); }
+.t-caption { font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--lh-normal); color: var(--fg3); }
+.t-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.t-hand { font-family: var(--font-hand); font-weight: 600; }
+
+/* Headlines stay clean + monochrome - emphasis is NOT a decorative
+   type trick. <em> in a headline is a no-op by default; carry emphasis
+   with WEIGHT or by letting a meaningful number/name/result do the work
+   (see .em-key). */
+.t-display em, .t-h1 em, .t-h2 em, .t-h3 em {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+}
+/* Emphasis with substance: bump weight on the word that carries meaning */
+.em-strong { font-weight: 800; }
+/* Reserve color for things that mean something (a result, a status, a
+   live metric) - never a random headline word. */
+.em-key { color: var(--brand-600); font-weight: 700; }
+
+/* Numeric / stat display */
+.t-stat {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  color: var(--fg1);
+}
